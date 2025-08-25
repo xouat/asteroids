@@ -8,6 +8,7 @@ class Player(CircleShape):
         super().__init__(X, Y, PLAYER_RADIUS)
         self.rotation = 0
         self.rotate_coeff = 3
+        self.shoot_timer = 0
 
     def triangle(self):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
@@ -26,6 +27,9 @@ class Player(CircleShape):
 
     def update(self, time_delta):
         keys = pygame.key.get_pressed()
+        self.shoot_timer -= time_delta
+        if self.shoot_timer < 0:
+            self.shoot_timer = 0
         if keys[pygame.K_a]:
             self.rotate(time_delta * -1 * self.rotate_coeff)
         if keys[pygame.K_d]:
@@ -35,14 +39,17 @@ class Player(CircleShape):
         if keys[pygame.K_s]:
             self.move(time_delta * -1)
         if keys[pygame.K_SPACE]:
-            self.shoot()
+            if self.shoot_timer == 0:
+                self.shoot()
+                self.shoot_timer += PLAYER_SHOOT_COOLDOWN
+            
+        
     def draw(self, screen):
         pygame.draw.polygon(screen, "white", self.triangle(), 2)
 
     def shoot(self):
         new_shot = Shot(self.position[0], self.position[1])
-        new_shot.velocity = pygame.Vector2(0.1).rotate(self.rotation) * PLAYER_SHOOT_SPEED
-        print("pow!")
+        new_shot.velocity = pygame.Vector2(0,1).rotate(self.rotation) * PLAYER_SHOOT_SPEED
         
             
 
