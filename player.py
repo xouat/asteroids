@@ -1,4 +1,5 @@
 from circleshape import CircleShape
+from shot import Shot
 import pygame 
 from constants import *
 
@@ -33,7 +34,15 @@ class Player(CircleShape):
             self.move(time_delta)
         if keys[pygame.K_s]:
             self.move(time_delta * -1)
-
+        if keys[pygame.K_SPACE]:
+            self.shoot()
     def draw(self, screen):
         pygame.draw.polygon(screen, "white", self.triangle(), 2)
+
+    def shoot(self):
+        new_shot = Shot(self.position[0], self.position[1])
+        new_shot.velocity = pygame.Vector2(0.1).rotate(self.rotation) * PLAYER_SHOOT_SPEED
+        print("pow!")
+        
+            
 
